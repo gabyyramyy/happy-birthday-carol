@@ -1,0 +1,599 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Carol 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--butter:#fff1b0;--sun:#f6c744;--navy:#2a4a8a;--blue:#9bbcf5;--sky:#bcd2f7;--ink:#1f3566}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;color:var(--ink);overflow-x:hidden;
+    background:radial-gradient(circle at 20% 10%,#fff8cf 0,transparent 45%),radial-gradient(circle at 85% 80%,#bcd2f755 0,transparent 50%),var(--butter)}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:radial-gradient(#f6c74430 3px,transparent 3.5px);background-size:34px 34px}
+
+  nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:2rem;padding:.9rem;
+    background:#fff1b0dd;backdrop-filter:blur(8px);border-bottom:2px dashed var(--navy)}
+  nav a{font-family:'Caveat',cursive;font-size:1.5rem;font-weight:700;color:var(--navy);text-decoration:none;transition:.2s}
+  nav a:hover{color:#e0a800;transform:rotate(-3deg) scale(1.08)}
+
+  /* HERO */
+  header{min-height:92vh;display:flex;flex-wrap:wrap;gap:3rem;align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem}
+  .hero-text{max-width:560px}
+  .hand{font-family:'Caveat',cursive;font-size:clamp(1.8rem,5vw,2.6rem);color:var(--navy)}
+  h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(4rem,14vw,9rem);line-height:.95;color:var(--blue);
+    -webkit-text-stroke:2px var(--navy);paint-order:stroke fill;margin:.3rem 0;text-shadow:6px 6px 0 var(--navy);cursor:pointer;transition:.2s;user-select:none}
+  h1:active{transform:scale(.96)}
+  .verse{font-family:'DM Serif Display',serif;font-size:clamp(1.3rem,3.5vw,1.9rem);color:#7ba3f0;margin-top:1rem}
+  .hint{font-family:'Caveat',cursive;font-size:1.3rem;color:var(--navy);opacity:.7;margin-top:1.2rem}
+  .sardines{width:130px;margin-top:1rem;animation:float 4s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
+  .hero-photo{position:relative;background:#fff;padding:.8rem .8rem 1.2rem;box-shadow:0 14px 34px #2a4a8a66;
+    transform:rotate(3deg);width:min(380px,85vw);cursor:pointer;transition:.4s}
+  .hero-photo:hover{transform:rotate(0) scale(1.03)}
+  .hero-photo img{width:100%;display:block}
+  .hero-photo span{display:block;text-align:center;font-family:'Caveat',cursive;font-size:1.8rem;margin-top:.5rem;color:var(--navy)}
+
+  .tape{position:absolute;top:-14px;left:50%;width:90px;height:28px;transform:translateX(-50%) rotate(-3deg);background:#fde68acc;box-shadow:0 1px 3px #0002;z-index:1}
+
+  section{max-width:1100px;margin:0 auto;padding:4rem 1.5rem}
+  h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.2rem,6vw,3.6rem);color:var(--navy);text-align:center}
+  .sub{font-family:'Caveat',cursive;font-size:1.5rem;text-align:center;margin-bottom:2.5rem;color:#4b6bb3}
+
+  .gingham{background:repeating-linear-gradient(0deg,#f6c74466 0 20px,transparent 20px 40px),repeating-linear-gradient(90deg,#f6c74466 0 20px,transparent 20px 40px),#fff6c9;
+    border-radius:10px;box-shadow:0 12px 30px #2a4a8a33}
+  .navy-page{background:var(--navy);border-radius:10px;box-shadow:0 12px 30px #2a4a8a55}
+
+  /* CAROL'S WINS - photo cards */
+  .moments{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2.2rem;padding:2.5rem;align-items:start}
+  .card{position:relative;background:#fffdf0;padding:.8rem .8rem 1.2rem;border-radius:6px;box-shadow:0 6px 16px #0003;
+    transition:transform .2s,box-shadow .3s;cursor:pointer;transform-style:preserve-3d}
+  .card:nth-child(odd){--r:-1.5deg}.card:nth-child(even){--r:1.5deg}
+  .card{transform:rotate(var(--r,0deg))}
+  .card:hover{box-shadow:0 18px 30px #0004}
+  .card img{width:100%;display:block;background:var(--sky)}   /* full photo, never cropped */
+  .card h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.5rem;color:var(--navy);margin-top:.8rem;text-align:center}
+  .card p{text-align:center;margin-top:.3rem;font-size:.95rem}
+  .like{position:absolute;right:.9rem;bottom:.9rem;border:none;background:none;font-size:1.4rem;cursor:pointer;transition:.2s}
+  .like:hover{transform:scale(1.3)}
+
+  /* LETTERS - click to open */
+  .letters{display:flex;justify-content:center}
+  .envelope{position:relative;cursor:pointer;background:#ffe666;border-radius:10px;box-shadow:0 8px 22px #0003;padding:2.4rem 2rem 1.8rem;transition:.3s;overflow:hidden;width:100%;max-width:720px}
+  .envelope:hover{transform:translateY(-4px) rotate(-.5deg)}
+  .envelope .flap{text-align:center;font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--navy)}
+  .envelope .flap small{display:block;font-family:'Caveat',cursive;font-size:1.3rem;opacity:.75}
+  .envelope .flap .em{font-size:2.6rem;display:block;transition:.4s}
+  .envelope.open .flap .em{transform:rotate(-12deg) scale(1.15)}
+  .envelope .body{max-height:0;overflow:hidden;font-family:'Caveat',cursive;font-size:1.55rem;line-height:1.55;transition:max-height .8s ease,margin .4s}
+  .envelope .body p{margin-bottom:.9rem}
+  .envelope.open .body{max-height:4000px;margin-top:1.4rem}
+  .envelope .from{display:block;text-align:right;margin-top:1.2rem;font-weight:700;color:var(--navy);font-size:1.7rem}
+
+  /* PHOTO GALLERY */
+  .photos{padding:2.5rem}
+  .photos h2,.photos .sub{color:#fff}
+  .shuffle{display:block;margin:-1rem auto 2rem;padding:.6rem 1.6rem;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;
+    font-family:'Caveat',cursive;font-size:1.4rem;cursor:pointer;transition:.2s}
+  .shuffle:hover{background:#fff;color:var(--navy);transform:scale(1.06)}
+  .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.8rem;align-items:start}
+  .polaroid{background:#fff;padding:.7rem .7rem 1rem;box-shadow:0 8px 20px #0006;transition:.3s;cursor:pointer;position:relative;animation:pop .5s both}
+  .polaroid:nth-child(3n+1){transform:rotate(-2.5deg)}.polaroid:nth-child(3n+2){transform:rotate(2deg)}.polaroid:nth-child(3n){transform:rotate(-1deg)}
+  .polaroid:hover{transform:rotate(0) scale(1.06);z-index:2}
+  .polaroid img{width:100%;display:block;background:var(--sky)}
+  .polaroid span{display:block;text-align:center;font-family:'Caveat',cursive;font-size:1.4rem;margin-top:.5rem;color:var(--navy)}
+  @keyframes pop{from{opacity:0;scale:.8}to{opacity:1;scale:1}}
+
+  /* scroll reveal */
+  .reveal{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s}
+  .reveal.in{opacity:1;translate:0 0}
+
+  /* lightbox */
+  #lb{position:fixed;inset:0;background:#10204acc;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
+  #lb.show{display:flex}
+  #lb img{max-width:92vw;max-height:88vh;border:10px solid #fff;box-shadow:0 20px 60px #000a}
+  #lb button{position:absolute;top:50%;background:#fff;border:none;font-size:1.8rem;width:48px;height:48px;border-radius:50%;cursor:pointer;color:var(--navy)}
+  #lb .prev{left:1rem}#lb .next{right:1rem}
+  #lb .x{top:1rem !important;right:1rem}
+
+  .fx{position:fixed;pointer-events:none;z-index:60;font-size:1.6rem;animation:rise 1.4s ease-out forwards}
+  @keyframes rise{to{transform:translate(var(--dx),-140px) scale(1.4);opacity:0}}
+  .confetti{position:fixed;top:-20px;width:10px;height:14px;pointer-events:none;z-index:60;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+  .typed{font-family:'Caveat',cursive;font-size:clamp(1.5rem,4vw,2rem);color:#4b6bb3;min-height:2.6rem;margin-top:.6rem}
+  .typed::after{content:"|";animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  #floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  #floaters span{position:absolute;bottom:-60px;font-size:1.8rem;opacity:.7;animation:drift linear infinite}
+  @keyframes drift{to{transform:translateY(-115vh) rotate(40deg)}}
+  header,section,footer,nav{position:relative;z-index:1}nav{position:sticky}
+  .trail{position:fixed;pointer-events:none;z-index:70;width:10px;height:10px;border-radius:50%;background:radial-gradient(#fff,#f6c744 60%,transparent);animation:tr .8s forwards}
+  @keyframes tr{to{transform:scale(0) translateY(20px);opacity:0}}
+  .hero-photo{touch-action:none}
+  .hero-photo.drag{transition:none;cursor:grabbing;z-index:5}
+  /* cake */
+  .cake{width:220px;margin:2rem auto 0;position:relative}
+  .tier{margin:0 auto;border-radius:12px 12px 6px 6px}
+  .t1{width:130px;height:55px;background:linear-gradient(#fff,#bcd2f7);border:3px solid var(--navy);border-bottom:none;position:relative;z-index:1}
+  .t2{width:220px;height:80px;background:linear-gradient(#fde68a,#f6c744);border:3px solid var(--navy);box-shadow:0 10px 0 #2a4a8a22}
+  .candles{display:flex;justify-content:space-between;width:110px;margin:0 auto;height:50px;align-items:flex-end}
+  .candle{position:relative;width:8px;height:32px;background:var(--navy);border-radius:2px;cursor:pointer}
+  .candle::before{content:"";position:absolute;left:50%;top:-18px;width:12px;height:18px;margin-left:-6px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:radial-gradient(#fff,#ffb703 60%,#ff6b00);animation:flame .3s ease-in-out infinite alternate;transform-origin:bottom}
+  .candle.out::before{display:none}
+  .candle.out::after{content:"";position:absolute;left:50%;top:-30px;width:4px;height:20px;background:#9998;border-radius:4px;animation:smoke 1.5s forwards}
+  @keyframes flame{to{transform:scaleY(1.2) rotate(4deg)}}
+  @keyframes smoke{to{transform:translateY(-30px);opacity:0}}
+  .wishmsg{text-align:center;font-family:'Caveat',cursive;font-size:1.8rem;margin-top:1.5rem;color:var(--navy)}
+  .lbcap{position:absolute;bottom:1rem;color:#fff;font-family:'Caveat',cursive;font-size:1.5rem}  .pager{display:flex;justify-content:center;gap:.6rem;margin-top:2.2rem;flex-wrap:wrap}
+  .pager button{min-width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-family:'DM Serif Display',serif;font-size:1.2rem;cursor:pointer;transition:.2s}
+  .pager button:hover{transform:scale(1.12)}
+  .pager button.on{background:#fff;color:var(--navy);transform:scale(1.15)}
+  .pager .arrow{border-style:dashed}  /* ===== BOOK ===== */
+  .bookwrap{padding:1.8rem 0 2.5rem;overflow:visible;position:relative}
+  .book{--pw:min(400px,43vw,calc((100vh - 230px)/1.36));--ph:calc(var(--pw)*1.36);position:relative;width:calc(var(--pw)*2);height:var(--ph);margin:1.5rem auto;perspective:2600px;
+    transition:transform .9s cubic-bezier(.34,1.15,.2,1);filter:drop-shadow(0 30px 30px #0008);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .leaf{position:absolute;left:50%;top:0;width:var(--pw);height:100%;transform-origin:left center;transform-style:preserve-3d;
+    transition:transform .85s cubic-bezier(.32,.94,.3,1);will-change:transform}
+  .leaf.dragging{transition:none !important;filter:drop-shadow(-14px 12px 24px #0006)}
+  .leaf.flipped{transform:rotateY(-180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.2rem 1rem 2rem;cursor:grab;
+    background:repeating-linear-gradient(0deg,#f6c74433 0 14px,transparent 14px 28px),repeating-linear-gradient(90deg,#f6c74433 0 14px,transparent 14px 28px),#fffbe0}
+  .face:active{cursor:grabbing}
+  .face.front{border-radius:3px 14px 14px 3px;box-shadow:inset 18px 0 22px -14px #0004,inset -2px 0 0 #0001}
+  .face.back{transform:rotateY(180deg);border-radius:14px 3px 3px 14px;box-shadow:inset -18px 0 22px -14px #0004}
+  .face.alt{background:repeating-linear-gradient(90deg,#fff 0 4px,#e9eefc 4px 7px),#fff}
+  /* corner fold hint on hover */
+  .face.front::after,.face.back::after{content:"";position:absolute;bottom:0;width:36px;height:36px;pointer-events:none;transition:.3s}
+  .face.front::after{right:0;background:linear-gradient(135deg,transparent 50%,#00000018 50%,#fff8 55%,#f6c74488);border-radius:8px 0 0 0;opacity:.55}
+  .face.back::after{left:0;background:linear-gradient(225deg,transparent 50%,#00000018 50%,#fff8 55%,#f6c74488);border-radius:0 8px 0 0;opacity:.55}
+  .face.front:hover::after,.face.back:hover::after{width:52px;height:52px;opacity:.95}
+  .pg{position:absolute;bottom:.6rem;font-family:'Caveat',cursive;font-size:1.2rem;color:#4b6bb3}
+  .face.front .pg{right:1.1rem}.face.back .pg{left:1.1rem}
+  .bphoto{position:relative;background:#fff;padding:.5rem .5rem 1.7rem;box-shadow:0 6px 14px #0004;transform:rotate(var(--rot,0deg));max-width:92%;
+    transition:transform .4s}
+  .bphoto:hover{transform:rotate(0) scale(1.03)}
+  .bphoto img{display:block;max-width:100%;max-height:calc(var(--ph) - 7.5rem);width:auto;height:auto;margin:auto;background:var(--sky)}
+  .bphoto .cap{position:absolute;bottom:.25rem;left:0;right:0;text-align:center;font-family:'Caveat',cursive;font-size:1.25rem;color:var(--navy)}
+  .bphoto .tape{width:70px;height:22px;top:-11px}
+  /* cover */
+  .face.cover{background:var(--navy);color:#fff;text-align:center;border:0;
+    background-image:repeating-linear-gradient(90deg,#ffffff10 0 3px,transparent 3px 8px)}
+  .face.cover::before{content:"";position:absolute;inset:14px;border:3px dashed var(--sun);border-radius:6px;pointer-events:none}
+  .cover h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:calc(var(--pw)*.17);color:var(--blue);-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:4px 4px 0 #0005;line-height:1}
+  .cover p{font-family:'Caveat',cursive;font-size:calc(var(--pw)*.07);margin-top:.6rem;color:var(--butter)}
+  .cover svg{width:55%;margin-top:1.2rem}
+  .cover .open{margin-top:1rem;font-family:'Caveat',cursive;font-size:1.3rem;animation:blink 1.4s infinite}
+  .note-page{text-align:center;font-family:'Caveat',cursive;color:var(--navy);font-size:calc(var(--pw)*.075);line-height:1.3}
+  .note-page b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:calc(var(--pw)*.11);margin-bottom:.5rem}
+  .big{font-size:3rem;display:block;margin:.4rem 0}
+  /* DOG reveal */
+  .dogframe{position:relative;max-width:92%}
+  .dogframe .bphoto{border-radius:6px}
+  .face.live .dogframe .bphoto{animation:dogpop 1.3s cubic-bezier(.2,1.6,.4,1) .9s both}
+  @keyframes dogpop{0%{transform:scale(0) rotate(-35deg) translateY(120px);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(2deg);opacity:1}}
+  .face:not(.live) .dogframe .bphoto{opacity:0}
+  .woof{position:absolute;top:-10px;right:-6px;background:#fff;color:var(--navy);font-family:'Caveat',cursive;font-weight:700;font-size:1.6rem;padding:.2rem .8rem;border-radius:20px 20px 20px 4px;
+    border:2px solid var(--navy);opacity:0;z-index:3;transform-origin:bottom left}
+  .face.live .woof{animation:woof 2.4s 1.8s both}
+  @keyframes woof{0%{opacity:0;transform:scale(0)}15%,80%{opacity:1;transform:scale(1) rotate(-5deg)}100%{opacity:0;transform:scale(1.1)}}
+  .paws{position:absolute;inset:0;pointer-events:none}
+  .paws i{position:absolute;font-style:normal;font-size:1.6rem;opacity:0;color:var(--navy)}
+  .face.live .paws i{animation:paw 3.2s forwards}
+  @keyframes paw{0%{opacity:0}10%{opacity:.75}70%{opacity:.45}100%{opacity:0}}
+  .dogframe.wag .bphoto{animation:wag .5s ease 2}
+  @keyframes wag{25%{transform:rotate(-7deg) scale(1.05)}75%{transform:rotate(7deg) scale(1.05)}}
+  /* controls */
+  .bookctl{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1rem;color:#fff;position:relative;z-index:5}
+  .bookctl button{width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:1.6rem;cursor:pointer;transition:.2s}
+  .bookctl button:hover:not(:disabled){background:#fff;color:var(--navy);transform:scale(1.1)}
+  .bookctl button:disabled{opacity:.3;cursor:default}
+  .bookctl input{width:min(320px,50vw);accent-color:var(--sun);cursor:pointer}
+  .bookctl .where{font-family:'Caveat',cursive;font-size:1.4rem;min-width:130px;text-align:center}
+  .photos{position:relative;overflow:hidden}
+  .book img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+  /* floating dog photo bubbles on swipe/flip/click */
+  .bubble{position:absolute;z-index:40;pointer-events:none;border-radius:50%;padding:5px;
+    background:radial-gradient(circle at 30% 25%,#ffffff,#ffe66688 45%,#9bbcf5aa 80%,#ffffff);
+    box-shadow:0 10px 28px #0006,0 0 22px #fde68acc,inset 0 0 14px #fff;
+    animation:bub var(--dur,3.4s) cubic-bezier(.22,.8,.36,1) forwards}
+  .bubble img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 45%;display:block;border:3px solid #fff}
+  .bubble::before{content:"🐾";position:absolute;bottom:-6px;right:-4px;font-size:1.15rem;background:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0004}
+  .bubble::after{content:"";position:absolute;top:10%;left:16%;width:24%;height:14%;border-radius:50%;background:#fff;opacity:.85;transform:rotate(-28deg)}
+  @keyframes bub{
+    0%{transform:translate(0,25px) scale(.15) rotate(-12deg);opacity:0}
+    14%{opacity:1;transform:translate(calc(var(--sway,30px)*.25),-35px) scale(1.06) rotate(5deg)}
+    55%{opacity:1;transform:translate(var(--sway,30px),-155px) scale(1) rotate(-6deg)}
+    88%{opacity:.95;transform:translate(calc(var(--sway,30px)*-.4),-260px) scale(1.12) rotate(6deg)}
+    100%{transform:translate(calc(var(--sway,30px)*-.5),-300px) scale(1.45) rotate(0deg);opacity:0}
+  }
+  footer{text-align:center;padding:3rem 1rem 4rem;font-family:'Caveat',cursive;font-size:1.8rem;color:var(--navy)}
+  footer svg{width:90px;display:block;margin:0 auto 1rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="fish" viewBox="0 0 120 30">
+    <path d="M2 4 L22 15 L2 26 Q8 15 2 4Z" fill="#8fb8ec" stroke="#2a4a8a" stroke-width="1.5"/>
+    <path d="M20 15 Q60 2 108 12 Q116 15 108 19 Q60 28 20 15Z" fill="#8fb8ec" stroke="#2a4a8a" stroke-width="1.5"/>
+    <circle cx="102" cy="14" r="3" fill="#fff" stroke="#2a4a8a"/><circle cx="102" cy="14" r="1.2" fill="#2a4a8a"/>
+    <path d="M70 15 Q78 10 84 16 Q78 20 70 15Z" fill="none" stroke="#2a4a8a" stroke-width="1.2"/>
+  </symbol></defs></svg>
+
+<div id="floaters"></div>
+<nav>
+  <a href="#moments">carol's wins</a>
+  <a href="#letters">letter</a>
+  <a href="#photos">our pictures</a>
+  <a href="#wish">make a wish</a>
+</nav>
+
+<header>
+  <div class="hero-text">
+    <span class="hand">happy birthday</span>
+    <h1 id="name" title="click me!">CAROL</h1>
+    <p class="typed" id="typed"></p>
+    <svg class="sardines" viewBox="0 0 120 100">
+      <use href="#fish" x="0" y="0" width="100" height="25"/>
+      <use href="#fish" x="10" y="35" width="100" height="25" transform="translate(120 0) scale(-1 1)"/>
+      <use href="#fish" x="0" y="70" width="100" height="25"/>
+    </svg>
+    <p class="hint">psst… click her name 🎉</p>
+  </div>
+  <div class="hero-photo" id="heroPhoto"><div class="tape"></div>
+    <img src="photos/four-of-us.jpeg" alt="Carol and friends">
+    <span>the four of us 💛</span>
+  </div>
+</header>
+
+<section id="moments" class="reveal">
+  <h2>Carol's WINS</h2>
+  <p class="sub">tap a photo to zoom · tap 🤍 to cheer for her · <b id="cheers">0</b> cheers so far 📣</p>
+  <div class="gingham moments" id="momentsGrid"></div>
+</section>
+
+<section id="letters" class="reveal">
+  <h2>a letter for you</h2>
+  <p class="sub">tap the envelope to open it 💌</p>
+  <div class="letters">
+    <div class="envelope"><div class="flap"><span class="em">💌</span>From Natalie<small>tap to open</small></div>
+      <div class="body">
+        <p>Hiiii Carroo!!</p>
+        <p>I know this took a bit of a while, but I’m super excited to write this letter for you. And I just want to make sure that I pour my whole heart out into this letter because we have been going through — I keep saying this a lot to you — this transformative phase of our lives, and I believe that these past two years would have never been the same if it wasn’t for you, if I didn’t have you by my side.</p>
+        <p>And first of all, I want to say how proud I am of the person you’re becoming. You’ve gone through a lot these past two years, and you’ve done a lot of growing. You’ve decided to break patterns in your life that you know have been controlling you for a while. You’ve decided to change a lot about yourself. You put yourself out there. You tried new things. I can’t put into words, but I’m so proud of you for doing everything you do even when you’re sad, tired, and scared. It takes a lot of courage :)</p>
+        <p>And I love that about you. I love your ambition. I love how you always aim for what’s great, and how you always seek to learn and to just know more about this world and know more about yourself.</p>
+        <p>I pray that this new year — I know it has already begun, but, it’s been my prayer since your birthday, and I’m just sharing it with you now — brings you more peace and more clarity. That this year, you find a bit more of yourself, that you find more about God, that you just grow in His name, and that you know how beautiful, full of life, and full of ambition you are, and how loved…how deeply loved you are.</p>
+        <p>Also I wanted to take this as a chance to thank you for everything that you have done for me. I’m always learning from you, from the way you go above and beyond for the people you love, how you’re always eager to show them how loved they are, and how you never hesitate or think twice about showing up for your people.</p>
+        <p>And you have repeatedly proven to me throughout this year that I am never alone.</p>
+        <p>And you know that TikTok that says, “No one is coming to save you,” and then they reply with, “Well, my best friend is coming. She’s gonna be 30 minutes late. She’ll park her car in the worst place possible, with messy curly hair, but she will most definitely come to save me. And she will have a chocolate in hand and whatever is needed in the other.”</p>
+        <p>So thank you for being here for me through thick and thin, through the highest of the highs and the lowest of the lows, through times when I was so certain about everything I had in life, and times when I questioned everything.</p>
+        <p>Thank you for being the vessel, God’s vessel, and for hugging me and making me feel His love through you.</p>
+        <p>Thank you for being your loving self.</p>
+        <p>I love you so, so much.</p>
+        <span class="from">— Natalie 💛</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="photos" class="reveal">
+  <div class="navy-page photos">
+    <h2>our pictures</h2>
+    <p class="sub">flip the pages · tap the book, use ‹ ›, swipe, or drag the slider</p>
+    <div class="bookwrap"><div class="book" id="book"></div></div><div class="bookctl"><button id="prev">‹</button><span class="where" id="where">closed</span><input type="range" id="slide" min="0" max="1" value="0"><button id="next">›</button></div><div id="photoGrid" hidden></div>
+
+  </div>
+</section>
+
+<section id="wish" class="reveal">
+  <h2>make a wish</h2>
+  <p class="sub">tap the candles to blow them out 🕯️</p>
+  <div class="cake" id="cake">
+    <div class="candles"><i class="candle"></i><i class="candle"></i><i class="candle"></i><i class="candle"></i><i class="candle"></i></div>
+    <div class="tier t1"></div><div class="tier t2"></div>
+  </div>
+  <p class="wishmsg" id="wishmsg">close your eyes, make a wish…</p>
+</section>
+
+<footer>
+  <svg viewBox="0 0 120 30"><use href="#fish"/></svg>
+  made with love for you 💛 happy birthday Carol!
+</footer>
+
+<div id="lb"><button class="x">✕</button><button class="prev">‹</button><img alt=""><button class="next">›</button></div>
+
+<script>
+/* ---------- instant photo lists (pre-sorted portrait/landscape spreads, lazy-loaded) ---------- */
+const titles=["Brave & unstoppable","Living her best life","Chasing dreams","Always glowing","Adventure mode","Our champion","Pure joy","Unforgettable","Shining bright"];
+const SOLO_SRCS=['photos/solo1.jpeg','photos/solo2.jpeg','photos/solo3.jpeg','photos/solo4.jpeg','photos/solo5.jpeg','photos/solo6.jpeg','photos/solo7.jpeg','photos/solo8.jpeg','photos/solo9.jpeg'];
+const GROUP_SRCS=['photos/group1.jpeg','photos/group2.jpeg','photos/group4.jpeg','photos/group7.jpeg','photos/group8.jpeg','photos/group9.jpeg','photos/group14.jpeg','photos/group15.jpeg','photos/group17.jpeg','photos/group19.jpeg','photos/group20.jpeg','photos/group22.jpeg','photos/group23.jpeg','photos/group24.jpeg','photos/group25.jpeg','photos/group26.jpeg','photos/group27.jpeg','photos/group30.jpeg','photos/group31.jpeg','photos/group32.jpeg','photos/group36.jpeg','photos/group37.jpeg','photos/group38.jpeg','photos/group41.jpeg','photos/group42.jpeg','photos/group44.jpeg','photos/group45.jpeg','photos/group46.jpeg','photos/group50.jpeg','photos/group53.jpeg','photos/group54.jpeg','photos/group56.jpeg','photos/group57.jpeg','photos/group59.jpeg','photos/group62.jpeg','photos/group63.jpeg','photos/group64.jpeg','photos/group66.jpeg','photos/group67.jpeg','photos/group69.jpeg','photos/group3.jpeg','photos/group5.jpeg','photos/group6.jpeg','photos/group10.jpeg','photos/group11.jpeg','photos/group12.jpeg','photos/group13.jpeg','photos/group16.jpeg','photos/group18.jpeg','photos/group21.jpeg','photos/group28.jpeg','photos/group29.jpeg','photos/group33.jpeg','photos/group34.jpeg','photos/group35.jpeg','photos/group39.jpeg','photos/group40.jpeg','photos/group43.jpeg','photos/group47.jpeg','photos/group48.jpeg','photos/group49.jpeg','photos/group51.jpeg','photos/group52.jpeg','photos/group55.jpeg','photos/group58.jpeg','photos/group60.jpeg','photos/group61.jpeg','photos/group65.jpeg','photos/group68.jpeg','photos/group70.jpeg','photos/group71.jpeg','photos/group72.jpeg'];
+const DOG_SRCS=['photos/dog1.jpeg'];
+
+const grid=document.getElementById('photoGrid');
+const moments=document.getElementById('momentsGrid');
+SOLO_SRCS.forEach((src,i)=>{
+  moments.insertAdjacentHTML('beforeend',`<div class="card" data-lb>
+    <div class="tape"></div><img src="${src}" alt="" loading="lazy" decoding="async">
+    <h3>${titles[i%titles.length]}</h3><p>Write why this win made you proud.</p>
+    <button class="like" aria-label="cheer">🤍</button></div>`);
+});
+/* ---------- lightbox ---------- */
+const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
+let list=[],idx=0;
+function openLb(el){
+  const scope=el.closest('.moments')||el.closest('.photo-grid');
+  list=[...scope.querySelectorAll('img')].map(i=>i.src);
+  idx=list.indexOf(el.querySelector('img').src);show();
+}
+function show(){lbImg.src=list[idx];lb.classList.add('show')}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.like')){const b=e.target.closest('.like');b.textContent=b.textContent==='🤍'?'💛':'🤍';burst(e.clientX,e.clientY,['💛','✨','💙']);return}
+  const c=e.target.closest('[data-lb]');if(c)openLb(c);
+  const env=e.target.closest('.envelope');if(env){env.classList.toggle('open');burst(e.clientX,e.clientY,['💌','💛'])}
+});
+lb.addEventListener('click',e=>{
+  if(e.target.classList.contains('next')){idx=(idx+1)%list.length;show()}
+  else if(e.target.classList.contains('prev')){idx=(idx-1+list.length)%list.length;show()}
+  else lb.classList.remove('show');
+});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('show'))return;
+  if(e.key==='Escape')lb.classList.remove('show');
+  if(e.key==='ArrowRight'){idx=(idx+1)%list.length;show()}
+  if(e.key==='ArrowLeft'){idx=(idx-1+list.length)%list.length;show()}
+});
+document.getElementById('heroPhoto').onclick=e=>{party();};
+
+
+/* ---------- fun effects ---------- */
+function burst(x,y,emojis){
+  for(let i=0;i<8;i++){
+    const s=document.createElement('span');s.className='fx';s.textContent=emojis[i%emojis.length];
+    s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',(Math.random()*160-80)+'px');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1500);
+  }
+}
+function party(){
+  const colors=['#fff','#f6c744','#9bbcf5','#2a4a8a','#fde68a'];
+  for(let i=0;i<90;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(2+Math.random()*3)+'s';c.style.animationDelay=Math.random()+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),6500);
+  }
+}
+document.getElementById('name').onclick=party;
+window.addEventListener('load',party);
+
+/* 3D tilt on cards */
+document.addEventListener('mousemove',e=>{
+  const c=e.target.closest('.card');
+  document.querySelectorAll('.card').forEach(k=>{if(k!==c)k.style.transform=''});
+  if(!c)return;
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.04)`;
+});
+
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* typed greeting */
+const phrases=["a little corner of the internet just for you 💛","to the girl who makes every day brighter ✨","thank you for being you 🐟"];
+(function type(pi=0,ci=0,del=false){
+  const el=document.getElementById('typed'),t=phrases[pi];
+  el.textContent=t.slice(0,ci);
+  if(!del&&ci<t.length)return setTimeout(()=>type(pi,ci+1,false),55);
+  if(!del)return setTimeout(()=>type(pi,ci,true),1800);
+  if(ci>0)return setTimeout(()=>type(pi,ci-1,true),25);
+  setTimeout(()=>type((pi+1)%phrases.length,0,false),300);
+})();
+
+/* floating background emojis */
+const fl=document.getElementById('floaters');
+['💛','🐟','💙','🌼','✨','🎈'].forEach((e,i)=>{for(let k=0;k<3;k++){
+  const s=document.createElement('span');s.textContent=e;
+  s.style.left=Math.random()*100+'vw';s.style.animationDuration=(12+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*20)+'s';
+  s.style.fontSize=(1.2+Math.random()*1.5)+'rem';fl.appendChild(s);}});
+
+/* sparkle trail */
+let last=0;
+document.addEventListener('mousemove',e=>{
+  const now=Date.now();if(now-last<40)return;last=now;
+  const t=document.createElement('div');t.className='trail';t.style.left=e.clientX-5+'px';t.style.top=e.clientY-5+'px';
+  document.body.appendChild(t);setTimeout(()=>t.remove(),800);
+});
+
+/* cheers counter */
+document.addEventListener('click',e=>{
+  if(e.target.closest('.like')){
+    const n=document.querySelectorAll('.like').length&&[...document.querySelectorAll('.like')].filter(b=>b.textContent==='💛').length;
+    document.getElementById('cheers').textContent=n;
+  }
+});
+
+/* draggable hero photo */
+(function(){
+  const p=document.getElementById('heroPhoto');let sx,sy,ox=0,oy=0,moved=false,down=false;
+  p.addEventListener('pointerdown',e=>{down=true;moved=false;sx=e.clientX-ox;sy=e.clientY-oy;p.setPointerCapture(e.pointerId);p.classList.add('drag')});
+  p.addEventListener('pointermove',e=>{if(!down)return;ox=e.clientX-sx;oy=e.clientY-sy;moved=true;p.style.translate=`${ox}px ${oy}px`});
+  p.addEventListener('pointerup',()=>{down=false;p.classList.remove('drag');if(moved){ox=oy=0;p.style.transition='translate .6s cubic-bezier(.3,1.6,.5,1)';p.style.translate='0 0';setTimeout(()=>p.style.transition='',650)}});
+})();
+
+/* birthday cake */
+const candles=[...document.querySelectorAll('.candle')];
+const msgs=["make it a good one…","almost…","one more!","so close 🕯️"];
+candles.forEach(c=>c.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(c.classList.contains('out'))return;
+  c.classList.add('out');
+  const left=candles.filter(x=>!x.classList.contains('out')).length;
+  const m=document.getElementById('wishmsg');
+  if(left===0){m.textContent="your wish is on its way 💛 happy birthday Carol!";party()}
+  else m.textContent=msgs[Math.floor(Math.random()*msgs.length)];
+}));
+document.getElementById('cake').addEventListener('click',e=>{
+  if(!e.target.classList.contains('candle'))candles.forEach(c=>c.classList.remove('out'));
+  document.getElementById('wishmsg').textContent="close your eyes, make a wish…";
+});
+/* ===================== FLIPPING BOOK ===================== */
+const dogs=DOG_SRCS,groups=GROUP_SRCS;
+const book=document.getElementById('book');
+const TITLES=["us 💛","best day","memories","forever","our people","good times","love this","remember this?"];
+function pageHTML(p,num,side){
+  if(p.type==='cover') return `<div class="face front cover"><h3>OUR<br>BOOK</h3><p>Carol's memories</p><svg viewBox="0 0 120 100"><use href="#fish" x="0" y="0" width="100" height="25"/><use href="#fish" x="10" y="35" width="100" height="25" transform="translate(120 0) scale(-1 1)"/><use href="#fish" x="0" y="70" width="100" height="25"/></svg><div class="open">tap to open →</div></div>`;
+  const cls=`face ${side}${num%4<2?' alt':''}${p.type==='dog'||p.type==='dogtxt'?' dogface':''}`;
+  const pg=`<span class="pg">${num}</span>`;
+  if(p.type==='text') return `<div class="${cls}"><div class="note-page"><b>${p.title}</b>${p.body}</div>${pg}</div>`;
+  if(p.type==='photo'){const r=((num*37)%7-3)*.9;return `<div class="${cls}"><div class="bphoto" style="--rot:${r}deg"><div class="tape"></div><img src="${p.src}" alt="" loading="lazy" decoding="async"><div class="cap">${TITLES[num%TITLES.length]}</div></div>${pg}</div>`}
+  if(p.type==='dogtxt') return `<div class="${cls}"><div class="note-page"><span class="big">🐾</span><b>wait… who's that?</b>turn the page, you're about to meet<br>the real star of the family 🐶</div>${pg}</div>`;
+  if(p.type==='dog'){
+    const paws=Array.from({length:7},(_,i)=>`<i style="left:${10+i*12}%;top:${88-(i%2)*8-i*9}%;transform:rotate(${i%2?-20:20}deg)">🐾</i>`).map((h,i)=>h.replace('<i ',`<i style="animation-delay:${.15*i}s" `)).join('');
+    return `<div class="${cls}"><div class="paws">${paws}</div><div class="dogframe" data-dog><div class="woof">woof! 🐶</div><div class="bphoto" style="--rot:2deg"><div class="tape"></div><img src="${p.src}" alt="" loading="lazy" decoding="async"><div class="cap">${p.cap}</div></div></div>${pg}</div>`}
+  return `<div class="${cls}"><div class="note-page"><b>the end 💛</b>(for now…)<span class="big">🐟🐟🐟</span>happy birthday Carol!</div>${pg}</div>`;
+}
+let leaves=[],cur=0,busy=false;
+function buildBook(){
+  const faces=[{type:'cover'},{type:'text',title:'for Carol',body:'every page is a memory<br>and every memory has you in it 💛<br><span class="big">✨</span>'}];
+  groups.forEach(src=>faces.push({type:'photo',src}));
+  if(dogs.length){
+    faces.push({type:'dogtxt'});
+    dogs.forEach((src,i)=>faces.push({type:'dog',src,cap:dogs.length>1?`good girl/boy #${i+1} 🐾`:'the real star 🐾'}));
+  }
+  faces.push({type:'end'});
+  if(faces.length%2) faces.push({type:'end'});
+  book.innerHTML='';leaves=[];
+  for(let k=0;k<faces.length/2;k++){
+    const f=faces[2*k],b=faces[2*k+1];
+    const leaf=document.createElement('div');leaf.className='leaf';
+    leaf.innerHTML=pageHTML(f,2*k,'front')+pageHTML(b,2*k+1,'back');
+    leaf.dataset.k=k;book.appendChild(leaf);leaves.push(leaf);
+  }
+  document.getElementById('slide').max=leaves.length;
+  update(true);
+}
+function update(first){
+  leaves.forEach((l,i)=>{l.classList.toggle('flipped',i<cur);l.style.zIndex=i<cur?i:leaves.length-i});
+  const n=leaves.length;
+  book.style.transform=cur===0?'translateX(calc(var(--pw) * -.5))':cur===n?'translateX(calc(var(--pw) * .5))':'translateX(0)';
+  document.getElementById('prev').disabled=cur===0;
+  document.getElementById('next').disabled=cur===n;
+  document.getElementById('slide').value=cur;
+  document.getElementById('where').textContent=cur===0?'closed':cur===n?'the end':`pages ${2*cur-1}–${2*cur}`;
+  if(!first)dogBubble();
+  document.querySelectorAll('.face.live').forEach(f=>f.classList.remove('live'));
+  const vis=[leaves[cur-1]?.querySelector('.face.back'),leaves[cur]?.querySelector('.face.front')];
+  vis.forEach(f=>{if(f&&f.querySelector('[data-dog]'))f.classList.add('live')});
+  if(vis.some(f=>f&&f.querySelector('[data-dog]'))&&!first)setTimeout(()=>burst(innerWidth/2,innerHeight/2,['🐶','🐾','💛','🦴']),1100);
+}
+function go(n){target=cur=Math.max(0,Math.min(leaves.length,n));update()}
+let target=0,stepping=false;
+function goTo(n){ // staggered multi-page flip, always converges on the latest target
+  target=Math.max(0,Math.min(leaves.length,n));
+  if(stepping)return;stepping=true;
+  (function s(){
+    if(cur===target){stepping=false;return}
+    cur+=cur<target?1:-1;update();setTimeout(s,110);
+  })();
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('slide').oninput=e=>goTo(+e.target.value);
+book.addEventListener('click',e=>{
+  const dog=e.target.closest('[data-dog]');
+  if(dog){dog.classList.remove('wag');void dog.offsetWidth;dog.classList.add('wag');burst(e.clientX,e.clientY,['🐶','🐾','🦴','💛']);return}
+  if(justDragged)return;
+  const face=e.target.closest('.face');if(!face)return;
+  face.classList.contains('back')?go(cur-1):go(cur+1);
+});
+/* ---- drag-to-flip: the page follows your finger/mouse with velocity & 3D curl ---- */
+let drag=null,justDragged=false;
+book.addEventListener('pointerdown',e=>{
+  if(e.target.closest('[data-dog]'))return;
+  const face=e.target.closest('.face');if(!face)return;
+  const next=!face.classList.contains('back');
+  const leaf=next?leaves[cur]:leaves[cur-1];if(!leaf)return;
+  drag={x:e.clientX,lastX:e.clientX,lastT:performance.now(),vx:0,next,leaf,p:0,moved:false,id:e.pointerId};
+});
+window.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const now=performance.now(),dt=Math.max(1,now-drag.lastT);
+  drag.vx=(e.clientX-drag.lastX)/dt;
+  drag.lastX=e.clientX;drag.lastT=now;
+  const pw=Math.max(120,book.getBoundingClientRect().width/2);
+  const dx=e.clientX-drag.x;
+  if(Math.abs(dx)>5&&!drag.moved){
+    drag.moved=true;drag.leaf.classList.add('dragging');drag.leaf.style.zIndex=leaves.length+5;
+    book.setPointerCapture?.(drag.id);
+    dogBubble({count:1,clientX:e.clientX,clientY:e.clientY});
+  }
+  if(!drag.moved)return;
+  drag.p=Math.max(0,Math.min(1,drag.next?-dx/pw:dx/pw));
+  const ang=drag.next?-180*drag.p:-180+180*drag.p;
+  const lift=Math.sin(drag.p*Math.PI)*18;
+  drag.leaf.style.transform=`rotateY(${ang}deg) translateZ(${lift}px)`;
+});
+window.addEventListener('pointerup',e=>{
+  if(!drag)return;
+  const d=drag;drag=null;
+  if(!d.moved)return;
+  justDragged=true;setTimeout(()=>justDragged=false,60);
+  d.leaf.classList.remove('dragging');d.leaf.style.transform='';
+  const flick=d.next?(d.vx<-0.28):(d.vx>0.28);
+  if(d.p>.18||flick){go(d.next?cur+1:cur-1)}else{update(true)}
+});
+window.addEventListener('pointercancel',()=>{if(drag){drag.leaf.classList.remove('dragging');drag.leaf.style.transform='';drag=null;update(true)}});
+
+/* ---- dog photo bubbles float up on every swipe, slide, or button click (fewer & shorter) ---- */
+const bubbleBox=document.querySelector('.photos');
+let lastBubAt=0;
+function dogBubble(opts={}){
+  const now=performance.now();
+  if(!opts.force&&now-lastBubAt<180)return;
+  lastBubAt=now;
+  const srcList=dogs.length?dogs:['photos/dog1.jpeg'];
+  const n=opts.count||1;
+  const rect=bubbleBox.getBoundingClientRect();
+  for(let i=0;i<n;i++)setTimeout(()=>{
+    const b=document.createElement('div');b.className='bubble';
+    const size=72+Math.random()*38;
+    let leftPct=12+Math.random()*74,topPct=42+Math.random()*38;
+    if(opts.clientX!=null&&opts.clientY!=null&&rect.width>0&&rect.height>0){
+      const cx=((opts.clientX-rect.left)/rect.width)*100+(Math.random()*18-9);
+      const cy=((opts.clientY-rect.top)/rect.height)*100+(Math.random()*14-7);
+      leftPct=Math.max(8,Math.min(86,cx));
+      topPct=Math.max(22,Math.min(82,cy));
+    }
+    const sway=((Math.random()*90-45)|0)||25;
+    const dur=(1.35+Math.random()*0.45).toFixed(2);
+    b.style.cssText=`width:${size}px;height:${size}px;left:${leftPct}%;top:${topPct}%;--sway:${sway}px;--dur:${dur}s`;
+    b.innerHTML=`<img src="${srcList[Math.floor(Math.random()*srcList.length)]}" alt="Carol's dog">`;
+    bubbleBox.appendChild(b);setTimeout(()=>b.remove(),1900);
+  },i*90);
+}
+/* also spawn a dog photo bubble whenever any button inside the book area or page is clicked */
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button');
+  if(!btn)return;
+  const inPhotos=btn.closest('#photos');
+  if(inPhotos&&(btn.id==='prev'||btn.id==='next')&&!btn.disabled)return; // go() already triggers dogBubble()
+  if(inPhotos){dogBubble({force:true,count:1,clientX:e.clientX,clientY:e.clientY})}
+});
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('lb').classList.contains('show'))return;
+  const r=document.getElementById('photos').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);
+});
+buildBook();
+</script>
+</body>
+</html>
+
+
+
+
+
+
